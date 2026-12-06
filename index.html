@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishal Bansude — B.Tech Computer Engineering | VPKBIET Baramati</title>
+  <meta name="description" content="Portfolio of Vishal Bansude — First Year B.Tech Computer Engineering Student at VPKBIET, Baramati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="cursor-mode-magnetic is-loading">
+
+  <!-- Editorial Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-curtain top"></div>
+    <div class="preloader-curtain bottom"></div>
+    <div class="preloader-content">
+      <div class="preloader-tag">VISHAL BANSUDE &middot; B.TECH COMPUTER ENGG</div>
+      <div class="preloader-type" id="preloaderType">INITIALIZING PORTFOLIO_</div>
+      <div class="preloader-progress-row">
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+        <span class="preloader-percent" id="preloaderPercent">000%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Grid, Canvas & Spotlight -->
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="trailCanvas" aria-hidden="true"></canvas>
+  <div class="spotlight-layer" id="spotlightLayer" aria-hidden="true"></div>
+
+  <!-- 4 Corner Mouse-Tracking Kinetic Arrows (YT Shorts HUD Effect!) -->
+  <div class="corner-arrows" aria-hidden="true">
+    <div class="corner-arrow tl"><svg class="track-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="corner-arrow tr"><svg class="track-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="corner-arrow bl"><svg class="track-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    <div class="corner-arrow br"><svg class="track-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+  </div>
+
+  <!-- Custom Cursor Layers -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+  <div class="cursor-hud" id="cursorHud" aria-hidden="true">
+    <div class="hud-crosshair"></div>
+    <span class="hud-coords" id="hudCoords">000, 000</span>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="brand magnetic" data-cursor="HOME">
+      <span class="brand-mark">VB</span>
+      <span class="brand-name">Vishal Bansude</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#about" class="nav-link magnetic" data-cursor="ABOUT">About</a>
+      <a href="#skills" class="nav-link magnetic" data-cursor="STACK">Skills</a>
+      <a href="#achievements" class="nav-link magnetic" data-cursor="WORK">Milestones</a>
+      <a href="#contact" class="nav-link magnetic" data-cursor="PING">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="cursor-switcher" title="Switch Custom Cursor Effect">
+        <span class="switcher-title">Cursor</span>
+        <button class="cursor-btn active" data-mode="magnetic">Magnetic</button>
+        <button class="cursor-btn" data-mode="trail">Trail</button>
+        <button class="cursor-btn" data-mode="spotlight">Spotlight</button>
+        <button class="cursor-btn" data-mode="hud">Reticle</button>
+      </div>
+
+      <a href="mailto:bansudevishal31@gmail.com" class="btn-nav-cta arrow-slide magnetic" data-cursor="EMAIL">
+        <span>Email Me</span>
+        <span class="arrow-box">
+          <svg class="a1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          <svg class="a2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#skills" class="drawer-link">Skills</a>
+    <a href="#achievements" class="drawer-link">Milestones</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="status-badge reveal-up">
+            <span class="pulse-dot"></span>
+            <span>B.Tech Computer Engineering &middot; VPKBIET Baramati</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="line-inner">Vishal</span></span>
+            <span class="line-wrap"><span class="line-inner serif-italic">Bansude<span class="gold-dot">.</span></span></span>
+          </h1>
+
+          <!-- Self-Writing Auto-Typewriter Line -->
+          <div class="hero-typewriter reveal-up">
+            <span class="tw-prefix">&gt;</span>
+            <span class="tw-text" id="heroTypewriter"></span>
+            <span class="tw-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-desc reveal-up">
+            First-year <strong>B.Tech Computer Engineering</strong> undergraduate at
+            <strong>Vidya Pratishthan&rsquo;s Kamalnayan Bajaj Institute of Engineering &amp; Technology (VPKBIET), Baramati</strong>.
+            Dedicated to mastering systems logic, modern web engineering, and clean software craftsmanship.
+          </p>
+
+          <div class="hero-cta-row reveal-up">
+            <a href="#achievements" class="btn-primary arrow-slide magnetic" data-cursor="EXPLORE">
+              <span>Explore Work</span>
+              <span class="arrow-box">
+                <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </span>
+            </a>
+
+            <a href="#contact" class="btn-ghost arrow-slide magnetic" data-cursor="CONTACT">
+              <span>Connect</span>
+              <span class="arrow-box">
+                <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Crisp Symbol Quick Bar (GitHub, LinkedIn, Gmail, WhatsApp, Telegram, Instagram) -->
+          <div class="hero-socials reveal-up">
+            <a href="https://github.com/Vishalbansude" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" data-cursor="GITHUB" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/vishal-bansude-2b3804431" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" data-cursor="LINKEDIN" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="mailto:bansudevishal31@gmail.com" class="icon-btn magnetic" data-cursor="GMAIL" aria-label="Gmail">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            </a>
+            <a href="https://wa.me/919890802740" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" data-cursor="WHATSAPP" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.81 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.51.23.58.36.08.13.08.75-.16 1.43z"/></svg>
+            </a>
+            <a href="https://t.me/+919890802740" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" data-cursor="TELEGRAM" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/v.shal.bansude45" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" data-cursor="INSTA" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Seamless Blended Stylized Portrait (NO Box, Soft Blur Fade) -->
+        <div class="hero-right reveal-scale">
+          <div class="portrait-stage" id="portraitStage" data-cursor="VISHAL">
+            <div class="portrait-aura"></div>
+            <div class="portrait-mask-wrap">
+              <img src="assets/vishal-avatar.jpg" alt="Vishal Bansude Stylized Portrait" class="hero-avatar" />
+              <div class="portrait-bottom-blur" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator magnetic" data-cursor="SCROLL">
+        <span>SCROLL</span>
+        <svg class="scroll-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- KINETIC EDITORIAL TICKER -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>B.TECH COMPUTER ENGINEERING</span><span class="sep">&#8599;</span>
+          <span>VPKBIET BARAMATI</span><span class="sep">&#8599;</span>
+          <span>C &amp; C++</span><span class="sep">&#8599;</span>
+          <span>PYTHON</span><span class="sep">&#8599;</span>
+          <span>WEB ARCHITECTURE</span><span class="sep">&#8599;</span>
+          <span>GITHUB.COM/VISHALBANSUDE</span><span class="sep">&#8599;</span>
+          <span>B.TECH COMPUTER ENGINEERING</span><span class="sep">&#8599;</span>
+          <span>VPKBIET BARAMATI</span><span class="sep">&#8599;</span>
+          <span>C &amp; C++</span><span class="sep">&#8599;</span>
+          <span>PYTHON</span><span class="sep">&#8599;</span>
+          <span>WEB ARCHITECTURE</span><span class="sep">&#8599;</span>
+          <span>GITHUB.COM/VISHALBANSUDE</span><span class="sep">&#8599;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION (With Self-Writing Heading + Directional Arrow Matrix!) -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-header-arrow reveal-up">
+          <div>
+            <span class="section-kicker">01 &mdash; PROFILE</span>
+            <h2 class="section-title type-on-scroll" data-type="Engineering Mindset, Built Early.">Engineering Mindset, Built Early.</h2>
+          </div>
+          <!-- Kinetic Mouse-Tracking Arrow Cluster -->
+          <div class="arrow-matrix" aria-hidden="true">
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="bento-card about-bio reveal-up">
+            <div class="card-spotlight"></div>
+            <div class="card-corner-arrow"><svg class="track-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+            <h3>Academic &amp; Technical Journey</h3>
+            <p class="word-reveal">
+              I am pursuing my <strong>Bachelor of Technology (B.Tech) in Computer Engineering</strong> at
+              <strong>Vidya Pratishthan&rsquo;s Kamalnayan Bajaj Institute of Engineering and Technology (VPKBIET), Baramati</strong>.
+            </p>
+            <p class="word-reveal">
+              In my first year of engineering, I am building rock-solid fundamentals in programming logic,
+              algorithms, and modern frontend development &mdash; combining analytical problem-solving with clean, expressive execution.
+            </p>
+
+            <div class="bio-meta-row">
+              <div class="meta-box">
+                <span class="meta-label">Degree</span>
+                <span class="meta-val">B.Tech Comp. Engg.</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Institute</span>
+                <span class="meta-val">VPKBIET, Baramati</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Year</span>
+                <span class="meta-val">First Year (FE)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-side-stack">
+            <div class="bento-card bento-stats reveal-up">
+              <div class="card-spotlight"></div>
+              <div class="stat-item">
+                <div class="stat-value"><span class="stat-num" data-target="1">0</span><span class="stat-suffix">st</span></div>
+                <div class="stat-label">Year B.Tech</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <div class="stat-value"><span class="stat-num" data-target="6">0</span><span class="stat-suffix">+</span></div>
+                <div class="stat-label">Core Technologies</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <div class="stat-value"><span class="stat-num" data-target="100">0</span><span class="stat-suffix">%</span></div>
+                <div class="stat-label">Execution Focus</div>
+              </div>
+            </div>
+
+            <div class="bento-card bento-terminal reveal-up" data-cursor="CLI">
+              <div class="card-spotlight"></div>
+              <div class="terminal-header">
+                <div class="term-dots">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+                <span class="term-title">vishal@vpkbiet:~/btech-cse</span>
+              </div>
+              <div class="terminal-body" id="terminalBody">
+                <div class="term-line"><span class="prompt">$</span> whoami</div>
+                <div class="term-out" id="termAutoLine"></div>
+              </div>
+              <div class="terminal-quick-cmds">
+                <button class="cmd-chip" data-cmd="education">education</button>
+                <button class="cmd-chip" data-cmd="skills">skills</button>
+                <button class="cmd-chip" data-cmd="github">github</button>
+                <button class="cmd-chip" data-cmd="contact">contact</button>
+                <button class="cmd-chip" data-cmd="clear">clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-header-arrow reveal-up">
+          <div>
+            <span class="section-kicker">02 &mdash; CAPABILITIES</span>
+            <h2 class="section-title type-on-scroll" data-type="Technical Foundation.">Technical Foundation.</h2>
+          </div>
+          <div class="arrow-matrix" aria-hidden="true">
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            <svg class="track-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card tilt-card reveal-up" data-tilt>
+            <div class="card-spotlight"></div>
+            <div class="skill-card-top">
+              <span class="skill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="skill-badge">Core CS</span>
+            </div>
+            <h3>Programming &amp; Logic</h3>
+            <p>Writing structured code and sharpening algorithmic problem-solving across foundational languages.</p>
+            <div class="skill-bars">
+              <div class="bar-row">
+                <div class="bar-label"><span>C Programming</span><span>85%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Python</span><span>80%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="80%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>C++ / OOP Basics</span><span>74%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="74%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal-up" data-tilt>
+            <div class="card-spotlight"></div>
+            <div class="skill-card-top">
+              <span class="skill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </span>
+              <span class="skill-badge">Web Dev</span>
+            </div>
+            <h3>Frontend &amp; Motion UI</h3>
+            <p>Crafting clean layouts, smooth motion choreography, and responsive web experiences.</p>
+            <div class="skill-bars">
+              <div class="bar-row">
+                <div class="bar-label"><span>HTML5 &amp; Semantics</span><span>90%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Modern CSS &amp; Motion</span><span>86%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="86%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>JavaScript (ES6+)</span><span>76%</span></div>
+                <div class="bar-track"><div class="bar-fill" data-width="76%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal-up" data-tilt>
+            <div class="card-spotlight"></div>
+            <div class="skill-card-top">
+              <span class="skill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+              <span class="skill-badge">Ecosystem</span>
+            </div>
+            <h3>Developer Workflow</h3>
+            <p>Version control, developer tooling, and collaborative engineering practices.</p>
+            <div class="tech-pills">
+              <span class="tech-pill">Git &amp; GitHub</span>
+              <span class="tech-pill">VS Code</span>
+              <span class="tech-pill">Linux CLI</span>
+              <span class="tech-pill">UI Prototyping</span>
+              <span class="tech-pill">Problem Solving</span>
+              <span class="tech-pill">Teamwork</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MILESTONES & GITHUB SHOWCASE -->
+    <section class="achievements section" id="achievements">
+      <div class="container">
+        <div class="section-header-flex reveal-up">
+          <div>
+            <span class="section-kicker">03 &mdash; MILESTONES &amp; CODE</span>
+            <h2 class="section-title type-on-scroll" data-type="Projects & Achievements.">Projects &amp; Achievements.</h2>
+          </div>
+          <div class="header-action-row">
+            <a href="https://github.com/Vishalbansude" target="_blank" rel="noopener noreferrer" class="btn-ghost arrow-slide magnetic" data-cursor="GITHUB">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span>GitHub</span>
+              <span class="arrow-box">
+                <svg class="a1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                <svg class="a2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </span>
+            </a>
+            <button class="btn-add-milestone magnetic" id="openAddModalBtn" data-cursor="+ ADD">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add Achievement</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="section-note reveal-up">
+          Click any card to inspect details, visit my GitHub repositories, or add new certifications directly.
+        </p>
+
+        <div class="showcase-grid" id="showcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION WITH ALL SYMBOLS (Gmail, GitHub, LinkedIn, WhatsApp, Telegram, Instagram) -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact-wrapper reveal-up">
+          <div class="contact-left">
+            <span class="section-kicker">04 &mdash; CONNECT</span>
+            <h2 class="contact-title type-on-scroll" data-type="Let's Build Something Remarkable.">Let&rsquo;s Build Something Remarkable.</h2>
+            <p class="contact-sub">
+              Reach out for collaborations, hackathons, technical discussions, or software projects.
+            </p>
+
+            <div class="social-grid">
+              <!-- Gmail -->
+              <a href="mailto:bansudevishal31@gmail.com" class="social-card arrow-slide magnetic" data-cursor="GMAIL">
+                <div class="social-icon gm">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">Gmail</span>
+                  <span class="social-handle">bansudevishal31@gmail.com</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/Vishalbansude" target="_blank" rel="noopener noreferrer" class="social-card arrow-slide magnetic" data-cursor="GITHUB">
+                <div class="social-icon gh">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">GitHub</span>
+                  <span class="social-handle">github.com/Vishalbansude</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/vishal-bansude-2b3804431" target="_blank" rel="noopener noreferrer" class="social-card arrow-slide magnetic" data-cursor="LINKEDIN">
+                <div class="social-icon li">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">LinkedIn</span>
+                  <span class="social-handle">vishal-bansude-2b3804431</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+
+              <!-- WhatsApp -->
+              <a href="https://wa.me/919890802740" target="_blank" rel="noopener noreferrer" class="social-card arrow-slide magnetic" data-cursor="WHATSAPP">
+                <div class="social-icon wa">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.81 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.51.23.58.36.08.13.08.75-.16 1.43z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">WhatsApp</span>
+                  <span class="social-handle">+91 98908 02740</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+
+              <!-- Telegram -->
+              <a href="https://t.me/+919890802740" target="_blank" rel="noopener noreferrer" class="social-card arrow-slide magnetic" data-cursor="TELEGRAM">
+                <div class="social-icon tg">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">Telegram</span>
+                  <span class="social-handle">+91 98908 02740</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/v.shal.bansude45" target="_blank" rel="noopener noreferrer" class="social-card arrow-slide magnetic" data-cursor="INSTAGRAM">
+                <div class="social-icon ig">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-name">Instagram</span>
+                  <span class="social-handle">@v.shal.bansude45</span>
+                </div>
+                <span class="arrow-box social-arrow">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="copy-row">
+              <button class="copy-phone-btn magnetic" id="copyPhoneBtn" data-cursor="COPY">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Phone</span>
+              </button>
+              <button class="copy-phone-btn magnetic" id="copyEmailBtn" data-cursor="COPY">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                <span>Copy Gmail</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <form class="contact-form" id="whatsappForm">
+              <h3>Send a Direct Message</h3>
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" placeholder="Enter your name" required />
+              </div>
+              <div class="form-group">
+                <label for="senderTopic">Subject</label>
+                <input type="text" id="senderTopic" placeholder="Project / Hackathon / Inquiry" required />
+              </div>
+              <div class="form-group">
+                <label for="senderMsg">Message</label>
+                <textarea id="senderMsg" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width arrow-slide magnetic" data-cursor="SEND">
+                <span>Send via WhatsApp</span>
+                <span class="arrow-box">
+                  <svg class="a1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                  <svg class="a2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Vishal Bansude</strong> &middot; B.Tech Computer Engineering, VPKBIET Baramati
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="yearNow"></span> &middot; bansudevishal31@gmail.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeDetailModal" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="modal-tag" id="modalTag">MILESTONE</span>
+      <h3 class="modal-title" id="modalTitle">Title</h3>
+      <p class="modal-desc" id="modalDesc">Description</p>
+      <div class="modal-tags" id="modalTechs"></div>
+    </div>
+  </div>
+
+  <!-- Add Achievement Modal -->
+  <div class="modal-backdrop" id="addModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeAddModal" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="modal-tag">PORTFOLIO UPDATE</span>
+      <h3 class="modal-title">Add Achievement or Project</h3>
+      <form id="addItemForm" class="modal-form">
+        <div class="form-group">
+          <label for="itemType">Category</label>
+          <select id="itemType">
+            <option value="Achievement">Achievement / Certificate</option>
+            <option value="Project">Project</option>
+            <option value="Hackathon">Hackathon / Event</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemTitle">Title</label>
+          <input type="text" id="itemTitle" placeholder="e.g. C Programming Certification" required />
+        </div>
+        <div class="form-group">
+          <label for="itemDesc">Description</label>
+          <textarea id="itemDesc" rows="3" placeholder="Brief summary..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="itemTags">Tags (comma separated)</label>
+          <input type="text" id="itemTags" placeholder="e.g. VPKBIET, B.Tech, 2026" />
+        </div>
+        <button type="submit" class="btn-primary full-width">Save to Portfolio</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
